@@ -17,15 +17,13 @@ class Btpipe < Formula
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
+    cp "driver/manifest.toml", "driver/Cargo.toml"
     system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "driver/Cargo.toml"
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
     ENV["CARGO_NET_OFFLINE"] = "true"
-    system "bash", "scripts/build-hal.sh"
-    libexec.install bin/"btpipe", "target/hal/BTPipeOutput.driver"
-    bin.install_symlink libexec/"btpipe"
+    system "cargo", "install", *std_cargo_args
 
     notices = pkgshare/"licenses"
     (notices/"libldac").install "vendor/libldac/LICENSE", "vendor/libldac/NOTICE"
