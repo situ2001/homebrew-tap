@@ -2,13 +2,13 @@ class Btpipe < Formula
   desc "Stream macOS system audio to Bluetooth headsets over custom codecs"
   homepage "https://github.com/situ2001/btpipe"
   url "https://github.com/situ2001/btpipe.git",
-      revision: "aaaa9a74e37b48015dd3b3b7c86ee174bf21359f"
+      revision: "dfc2360c0f2887de839a8169ded9a9b1c39b17fc"
   version "0.2.0"
-  revision 3
+  revision 4
 
   bottle do
     root_url "file://#{File.expand_path("../Bottles", __dir__)}"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "69b7c0c72dfd40fa6726097cdc851f71a37df86a7582dafa2da656317b183daf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4ef1357e03876eb7758e8d3d210dc75684f051b087e15122940b0373ff105fc8"
   end
 
   depends_on "rust" => :build
