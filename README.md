@@ -1,6 +1,6 @@
 # situ2001 Homebrew tap
 
-Configure Git access to this repository, then install `btpipe` on Apple Silicon macOS 15 or later.
+Install `btpipe` on Apple Silicon macOS 15 or later.
 
 ```sh
 brew install situ2001/tap/btpipe

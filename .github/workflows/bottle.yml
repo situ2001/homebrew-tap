@@ -1,9 +1,8 @@
 name: Install Homebrew bottle
 
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -36,3 +35,27 @@ jobs:
           jq -e '.poured_from_bottle and (.source.tap == "situ2001/tap")' "$prefix/INSTALL_RECEIPT.json"
           codesign --verify --strict "$prefix/bin/btpipe"
           "$prefix/bin/btpipe" --help
+
+  propose-update:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'bottles/btpipe/')
+    needs: install
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Open the bottle update PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$GITHUB_REF_NAME" \
+            --state all --json number --jq 'length')
+          if [[ "$existing" != 0 ]]; then
+            exit 0
+          fi
+
+          source_sha=${GITHUB_REF_NAME##*/}
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$GITHUB_REF_NAME" \
+            --title "Update btpipe bottle for ${source_sha:0:12}" \
+            --body "Build from [btpipe commit $source_sha](https://github.com/situ2001/btpipe/commit/$source_sha). [Bottle install checks]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) passed on macOS 15 and 26."
